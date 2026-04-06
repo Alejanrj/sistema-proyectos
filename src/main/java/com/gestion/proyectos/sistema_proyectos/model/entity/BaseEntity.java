@@ -1,22 +1,24 @@
 package com.gestion.proyectos.sistema_proyectos.model.entity;
 
-import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import java.time.LocalDateTime;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import lombok.NoArgsConstructor;
 
 @MappedSuperclass
-@Getter
-@Setter
+@NoArgsConstructor
 public abstract class BaseEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDateTime fechaCreacion;
+    public Long getId() {
+        return id;
+    }
 
-    @PrePersist
-    protected void onCreate() {
-        this.fechaCreacion = LocalDateTime.now();
+    public void setId(Long id) {
+        this.id = id;
     }
 }

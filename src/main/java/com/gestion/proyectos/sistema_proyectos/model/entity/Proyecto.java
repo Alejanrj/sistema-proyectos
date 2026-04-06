@@ -1,8 +1,8 @@
 package com.gestion.proyectos.sistema_proyectos.model.entity;
 
-import com.gestion.proyectos.embeddable.ContactoCliente;
-import com.gestion.proyectos.model.enums.EstadoProyecto;
-import com.gestion.proyectos.model.enums.Prioridad;
+import com.gestion.proyectos.sistema_proyectos.model.embeddable.ContactoCliente;
+import com.gestion.proyectos.sistema_proyectos.model.enums.EstadoProyecto;
+import com.gestion.proyectos.sistema_proyectos.model.enums.Prioridad;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,15 +16,15 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Proyecto extends BaseEntity {
-private String nombre;
-private String descripcion;
+    private String nombre;
+    private String descripcion;
 
-  @Enumerated(EnumType.STRING)
-private EstadoProyecto estado;
+    @Enumerated(EnumType.STRING)
+    private EstadoProyecto estado;
 
-@Enumerated(EnumType.STRING)
-private Prioridad prioridad;
+    @Enumerated(EnumType.STRING)
+    private Prioridad prioridad;
 
-@Embedded
-private ContactoCliente contactoCliente;
+    @Embedded
+    private ContactoCliente contactoCliente;
 }
